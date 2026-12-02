@@ -3,15 +3,29 @@ name: Build release
 on:
   release:
     types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -23,9 +37,8 @@ jobs:
         run: ./gradlew test buildPlugin buildCompilerJar verifyPlugin :rscm-gradle-plugin:validatePlugins
       - name: Upload release assets
         run: >
-          gh release upload "${{ github.event.release.tag_name }}"
+          gh release upload --clobber -- "$RELEASE_TAG"
           ./build/distributions/rscm-plugin-*.zip
           ./build/distributions/rscm-compiler-*.jar
-          --clobber
         env:
           GH_TOKEN: ${{ github.token }}
