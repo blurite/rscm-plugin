@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.jvm.tasks.Jar
 
 plugins {
-    kotlin("jvm") version "2.4.0"
+    kotlin("jvm") version "2.5.0"
     `java-gradle-plugin`
     `maven-publish`
 }
@@ -16,10 +16,10 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.0")
+    compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.5.0")
 
     testImplementation(kotlin("test-junit5"))
-    testImplementation("org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.0")
+    testImplementation("org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.5.0")
     testImplementation(gradleTestKit())
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

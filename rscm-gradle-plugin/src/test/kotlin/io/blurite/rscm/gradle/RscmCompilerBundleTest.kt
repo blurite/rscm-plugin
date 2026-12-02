@@ -31,7 +31,7 @@ class RscmCompilerBundleTest {
             }
 
             plugins {
-                kotlin("jvm") version "2.4.0"
+                kotlin("jvm") version "2.5.0"
             }
 
             apply(plugin = "io.blurite.rscm.compiler")

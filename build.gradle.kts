@@ -7,7 +7,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.gradle.jvm.tasks.Jar
 
 plugins {
-    kotlin("jvm") version "2.4.0"
+    kotlin("jvm") version "2.5.0"
     java
     idea
     id("org.jetbrains.intellij.platform") version "2.18.1"
@@ -17,9 +17,9 @@ group = "io.blurite"
 version = "2026.2"
 
 repositories {
+    mavenCentral()
     maven(url = "https://oss.sonatype.org/content/repositories/snapshots/")
     gradlePluginPortal()
-    mavenCentral()
 
     intellijPlatform {
         defaultRepositories()
@@ -39,7 +39,8 @@ dependencies {
         isTransitive = false
     }
 
-    implementation("org.jetbrains.kotlin:kotlin-stdlib")
+    // Match the Kotlin runtime bundled with IntelliJ IDEA 2026.2.
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.0")
     testImplementation("junit:junit:4.13.2")
     intellijPlatform {
         intellijIdea("2026.2")

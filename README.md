@@ -73,7 +73,7 @@ buildscript {
 }
 
 plugins {
-    kotlin("jvm") version "2.4.0"
+    kotlin("jvm") version "2.5.0"
 }
 
 apply(plugin = "io.blurite.rscm.compiler")
@@ -87,7 +87,7 @@ extensions.configure<RscmGradleExtension> {
 }
 ```
 
-This bundle currently targets Kotlin 2.4.0.
+This bundle currently targets Kotlin 2.5.0.
 
 ### Java
 

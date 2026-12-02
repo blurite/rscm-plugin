@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.jvm.tasks.Jar
 
 plugins {
-    kotlin("jvm") version "2.4.0"
+    kotlin("jvm") version "2.5.0"
     `java-library`
     `maven-publish`
 }
@@ -16,11 +16,11 @@ repositories {
 
 dependencies {
     implementation(project(":rscm-core"))
-    compileOnly("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.0")
+    compileOnly("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0")
 
     testImplementation(kotlin("test-junit5"))
     testImplementation(project(":rscm-annotations"))
-    testImplementation("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.0")
+    testImplementation("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

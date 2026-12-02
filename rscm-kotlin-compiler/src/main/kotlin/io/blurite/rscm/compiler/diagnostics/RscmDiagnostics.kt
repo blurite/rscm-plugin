@@ -5,10 +5,12 @@ import org.jetbrains.kotlin.diagnostics.KtDiagnosticRenderers.TO_STRING
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
 import org.jetbrains.kotlin.diagnostics.error1
 import org.jetbrains.kotlin.diagnostics.error2
+import org.jetbrains.kotlin.diagnostics.errorWithoutSource
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
 import org.jetbrains.kotlin.psi.KtElement
 
 object RscmDiagnostics : KtDiagnosticsContainer() {
+    val RSCM_CONFIGURATION_ERROR by errorWithoutSource()
     val UNRESOLVED_PROPERTY by error1<KtElement, String>()
     val UNKNOWN_RSCM_TYPE by error1<KtElement, String>()
     val WRONG_RSCM_TYPE by error2<KtElement, String, String>()
@@ -20,6 +22,7 @@ object RscmDiagnostics : KtDiagnosticsContainer() {
 object RscmDiagnosticRendererFactory : BaseDiagnosticRendererFactory() {
     override val MAP: KtDiagnosticFactoryToRendererMap by
         KtDiagnosticFactoryToRendererMap("RSCM") { map ->
+            map.put(RscmDiagnostics.RSCM_CONFIGURATION_ERROR, "{0}")
             map.put(
                 RscmDiagnostics.UNRESOLVED_PROPERTY,
                 "Unresolved RSCM property: {0}",

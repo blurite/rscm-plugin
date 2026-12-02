@@ -19,6 +19,14 @@ class RscmCompilerPluginTest {
     lateinit var directory: Path
 
     @Test
+    fun `reports a missing mappings directory as a compiler error`() {
+        val result = compile("val reference = \"item.abyssal_whip\"", directory.resolve("missing"))
+
+        assertEquals(ExitCode.COMPILATION_ERROR, result.exitCode)
+        assertContains(result.output, "RSCM mappings directory does not exist or is not a directory")
+    }
+
+    @Test
     fun `rejects an unresolved RSCM literal`() {
         val result = compile("val reference = \"item.missing\"")
 
@@ -405,12 +413,18 @@ class RscmCompilerPluginTest {
         assertEquals(ExitCode.OK, result.exitCode, result.output)
     }
 
-    private fun compile(sourceText: String): CompilationResult {
+    private fun createMappings(): Path {
         val mappingsDirectory = directory.resolve("mappings").createDirectories()
         mappingsDirectory.resolve("item.rscm").writeText("abyssal_whip=4151\n")
         mappingsDirectory.resolve("varbit.rscm").writeText("run_energy=173\n")
         mappingsDirectory.resolve("npc.rscm").writeText("hans=0\nrune_dragon=1\n")
+        return mappingsDirectory
+    }
 
+    private fun compile(
+        sourceText: String,
+        mappingsDirectory: Path = createMappings(),
+    ): CompilationResult {
         val source = directory.resolve("Example.kt")
         source.writeText(sourceText)
         val outputDirectory = directory.resolve("classes").createDirectories()

@@ -147,7 +147,7 @@ class RscmGradlePluginTest {
         projectDirectory.resolve("build.gradle.kts").writeText(
             """
             plugins {
-                kotlin("jvm") version "2.4.0"
+                kotlin("jvm") version "2.5.0"
                 id("io.blurite.rscm.compiler") version "$pluginVersion"
             }
 
@@ -192,7 +192,7 @@ class RscmGradlePluginTest {
             import io.blurite.rscm.gradle.RscmGradleExtension
 
             plugins {
-                kotlin("jvm") version "2.4.0" apply false
+                kotlin("jvm") version "2.5.0" apply false
                 id("io.blurite.rscm.compiler") version "$pluginVersion" apply false
             }
 
@@ -250,7 +250,7 @@ class RscmGradlePluginTest {
             import io.blurite.rscm.gradle.RscmGradleExtension
 
             plugins {
-                kotlin("jvm") version "2.4.0" apply false
+                kotlin("jvm") version "2.5.0" apply false
                 id("io.blurite.rscm.compiler") version "$pluginVersion" apply false
             }
 
